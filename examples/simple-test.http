@@ -1,0 +1,92 @@
+###
+# Ledger API - HTTP Request Examples
+# Use with REST Client VSCode extension or similar tools
+###
+
+@baseUrl = http://localhost:5000
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Debit Account (Cash)
+POST {{baseUrl}}/accounts
+Content-Type: application/json
+
+{
+  "name": "Cash",
+  "direction": "debit",
+  "balance": 1000
+}
+
+### Create Credit Account (Revenue)
+POST {{baseUrl}}/accounts
+Content-Type: application/json
+
+{
+  "name": "Revenue",
+  "direction": "credit",
+  "balance": 0
+}
+
+### Get Account by ID (replace with actual ID)
+GET {{baseUrl}}/accounts/71cde2aa-b9bc-496a-a6f1-34964d05e6fd
+
+### Get All Accounts
+GET {{baseUrl}}/accounts
+
+### Create Transaction (replace account_ids with actual IDs)
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "name": "Record Sale",
+  "entries": [
+    {
+      "direction": "debit",
+      "account_id": "fa967ec9-5be2-4c26-a874-7eeeabfc6da8",
+      "amount": 100
+    },
+    {
+      "direction": "credit",
+      "account_id": "dbf17d00-8701-4c4e-9fc5-6ae33c324309",
+      "amount": 100
+    }
+  ]
+}
+
+### Get All Transactions
+GET {{baseUrl}}/transactions
+
+### Get Transaction by ID (replace with actual ID)
+GET {{baseUrl}}/transactions/3256dc3c-7b18-4a21-95c6-146747cf2971
+
+### Test Unbalanced Transaction (should fail)
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "name": "Invalid Transaction",
+  "entries": [
+    {
+      "direction": "debit",
+      "account_id": "fa967ec9-5be2-4c26-a874-7eeeabfc6da8",
+      "amount": 100
+    },
+    {
+      "direction": "credit",
+      "account_id": "dbf17d00-8701-4c4e-9fc5-6ae33c324309",
+      "amount": 200
+    }
+  ]
+}
+
+### Test Invalid Direction (should fail)
+POST {{baseUrl}}/accounts
+Content-Type: application/json
+
+{
+  "name": "Invalid Account",
+  "direction": "invalid",
+  "balance": 100
+}
+
